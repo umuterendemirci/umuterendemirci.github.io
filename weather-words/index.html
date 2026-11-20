@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>Weather Words</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+      html, body { margin: 0; height: 100%; background: #E2FBFF; overflow: hidden; }
+      #wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      #unity-canvas { display: block; background: #BDEFFF; touch-action: none; border-radius: 0; }
+      #load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 40%; max-width: 360px; }
+      #bar { height: 20px; border-radius: 10px; background: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.08); overflow: hidden; }
+      #fill { height: 100%; width: 4%; background: #F26829; border-radius: 10px; transition: width .2s; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+    <!-- a picture-only loading bar: the players can't read "Loading..." -->
+    <div id="load"><div id="bar"><div id="fill"></div></div></div>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      // Tablet landscape: keep the game between 4:3 and 16:10 and fit it to the window.
+      function fit() {
+        var w = window.innerWidth, h = window.innerHeight;
+        var a = Math.min(Math.max(w / h, 4 / 3), 16 / 10);
+        var cw = w, ch = w / a;
+        if (ch > h) { ch = h; cw = h * a; }
+        canvas.style.width = Math.floor(cw) + "px";
+        canvas.style.height = Math.floor(ch) + "px";
+      }
+      window.addEventListener("resize", fit);
+      fit();
+
+      var buildUrl = "Build";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/WebGL.data",
+        frameworkUrl: buildUrl + "/WebGL.framework.js",
+        codeUrl: buildUrl + "/WebGL.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Umut Eren Demirci",
+        productName: "Weather Words",
+        productVersion: "0.1.0",
+      };
+
+      var script = document.createElement("script");
+      script.src = buildUrl + "/WebGL.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          document.querySelector("#fill").style.width = Math.max(4, 100 * progress) + "%";
+        }).then(function () {
+          document.querySelector("#load").style.display = "none";
+        }).catch(function (message) { console.error(message); });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
