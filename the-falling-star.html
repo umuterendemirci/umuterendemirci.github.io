@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Falling Star · Umut Eren Demirci</title>
+<meta name="description" content="The Falling Star: A voiced narrative adventure from my novel: a god who tunes chords and an Architect on trial for believing in luck. Design summary, documents and screenshots.">
+<meta name="theme-color" content="#0b0f18">
+<meta property="og:title" content="The Falling Star · Umut Eren Demirci">
+<meta property="og:description" content="The Falling Star: A voiced narrative adventure from my novel: a god who tunes chords and an Architect on trial for believing in luck. Design summary, documents and screenshots.">
+<link rel="alternate" hreflang="en" href="https://umuterendemirci.github.io/the-falling-star.html"><link rel="alternate" hreflang="tr" href="https://umuterendemirci.github.io/tr/the-falling-star.html">
+<meta property="og:image" content="assets/clips/falling-star.jpg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script data-goatcounter="https://umuterendemirci.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#1a2336" stroke="rgba(255,255,255,.14)"/>
+<g transform="translate(1.5 0)"><path d="M9 20v13a6 6 0 0 0 12 0V20" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27 20v24M27 20h9M27 32h7M27 44h9" fill="none" stroke="#ff7a33" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42 20v24h3a9 12 0 0 0 0-24z" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>Umut Eren Demirci</span></a>
+<nav><a href="index.html#about">About</a><a href="index.html#games">Games</a><a href="index.html#samples">Samples</a><a href="index.html#more">More work</a><a href="index.html#contact">Contact</a><a class="cv" href="docs/Umut_Eren_Demirci_CV_2026.pdf">CV</a><a class="lang" href="tr/the-falling-star.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></nav>
+</div></header>
+<main>
+<section class="ghero wide" style="--g:#e0a628"><div class="wrap">
+<div><a class="crumb" href="index.html#games">← All games</a></div>
+<div class="screen-wide"><video muted loop playsinline autoplay preload="metadata" poster="assets/clips/falling-star-wide.jpg"><source src="assets/clips/falling-star-wide.mp4" type="video/mp4"></video></div>
+<div class="text">
+<div><div class="kicker">Narrative adventure · Unity 6 · browser · Official Unity Game Jam 2026</div><h1>The Falling Star</h1><p class="tagline">Nine is the lucky number. It always comes back.</p><a class="btn primary" href="https://ueren.itch.io/the-falling-star">Play in your browser</a><a class="btn" href="docs/The_Falling_Star_GDD.pdf">Read the GDD</a><a class="btn" href="docs/The_Falling_Star_OnePager.pdf">One-pager</a></div>
+<div><p class="lead">A voiced narrative adventure made in the seven days of the Official Unity Game Jam 2026 (theme “Lucky Number”), adapted from the first book of my novel <i>The Chronicles of Demise</i>. You play <b>Wer'ihon</b>, a god who commands reality with the chords of his nine-toned Voice, and <b>Ravea</b>, the ninth Architect of a chrome world that has calculated everything except chance. Every vote Ravea wins at his trial is a memory he keeps, and the memories he keeps decide which of four endings you reach.</p><p class="role">Story, world and characters (from my novel), design direction, writing approval and playtesting. I chose which part of the book to tell, the two heroes and how the book&#x27;s ending becomes one of four, approved every line and screen, and approved the casting and delivery of every voice. The documents below are built from the game&#x27;s own files, with the trial&#x27;s odds worked out exactly from its rules.</p></div>
+</div>
+<div class="stats"><div><b>4</b>endings, set by the memories Ravea keeps at his trial</div><div><b>8</b>pleas, each a dice puzzle with exact odds</div><div><b>202</b>voiced lines, the narrator&#x27;s included</div></div>
+</div></section>
+<section class="block" id="trailer"><div class="wrap"><div class="block-head"><div><div class="kicker" style="color:#e0a628">Trailer</div><h2>See it played</h2></div><p>Recorded from the game, with its own voices and music.</p></div><div class="screen-wide"><video controls playsinline preload="none" poster="videos/TheFallingStar_trailer.jpg"><source src="videos/TheFallingStar_trailer.mp4" type="video/mp4"></video></div></div></section>
+
+<section class="block design" id="design" style="--g:#e0a628"><div class="wrap">
+<nav class="toc" aria-label="Design summary"><span class="kicker">Design summary</span><ol><li><a href="#s1">Overview: a lucky number in a world without luck</a></li><li><a href="#s2">Story and structure</a></li><li><a href="#s3">Wer&#x27;ihon: the Voice and the fights</a></li><li><a href="#s4">Ravea: Chaos and the trial</a></li><li><a href="#s5">The trial as level design: four endings</a></li><li><a href="#s6">Areas and encounters</a></li><li><a href="#s7">Playtesting and making it</a></li></ol></nav>
+<div>
+<div class="kicker" style="color:var(--g)">Game design document, summarised</div>
+<h2 style="margin:6px 0 10px">How it&#x27;s designed</h2>
+<p class="design-intro">Each part below condenses one chapter of the game design document. Every summary ends with a link to
+the full chapter in the PDF.</p>
+<article class="summary" id="s1"><h3><span class="n">01</span>Overview: a lucky number in a world without luck</h3>
+<p>In the book, nine was already the number that matters: the Nine Keys, the Ever-Present Nine, the nine tones of the Voice. For the jam I made nine Ravea's one superstition, the number his world cannot delete, and put it into every system.</p><ul><li><b>Two kinds of power:</b> order (exact chords) and luck (dice). The last puzzle needs both.</li><li><b>Every puzzle is a scene:</b> a chord is a Word spoken; a roll is a plea.</li><li><b>What you keep, you carry</b> into the ending.</li></ul>
+<a class="full" href="docs/The_Falling_Star_GDD.pdf#page=1">Read the full chapter in the GDD (page 1)</a></article>
+<article class="summary" id="s2"><h3><span class="n">02</span>Story and structure</h3>
+<p>Five parts in the book's order, cutting between the heroes where the book does: the abyss, the spire and the palace stair, the Seventh Sector, the Null Chamber and the crater. Every block of the script is marked as the book's or a draft I approved, and the game makes one turn away from the book: Wer'ihon answers the stranger instead of commanding him.</p>
+<a class="full" href="docs/The_Falling_Star_GDD.pdf#page=2">Read the full chapter in the GDD (page 2)</a></article>
+<article class="summary" id="s3"><h3><span class="n">03</span>Wer&#x27;ihon: the Voice and the fights</h3>
+<p>A Word is a ring of strings from 1 to 9; a pluck raises one and drags the next, and past nine comes back to one. Each Word is learned once through the Voice, then becomes a skill in turn-based fights with nine-sided dice, where a 9 makes a skill half as strong again and losing only restarts the fight.</p>
+<a class="full" href="docs/The_Falling_Star_GDD.pdf#page=3">Read the full chapter in the GDD (page 3)</a></article>
+<article class="summary" id="s4"><h3><span class="n">04</span>Ravea: Chaos and the trial</h3>
+<p>Five dice, three rolls. Gates teach one demand each; then eight Architects ask for theirs, from every die at 3 or more (83% in three rolls) to four alike (29%). Chaos bends the dice, a nine by the dice pays one more, and calling nine stakes a vote on luck alone.</p>
+<a class="full" href="docs/The_Falling_Star_GDD.pdf#page=4">Read the full chapter in the GDD (page 4)</a></article>
+<article class="summary" id="s5"><h3><span class="n">05</span>The trial as level design: four endings</h3>
+<p>The memories Ravea keeps decide what the crater gives back, from his full name to the book's own ending, word for word. Measured with plain dice, a player who always yields keeps 5.5 memories on average, and the book's ending comes up in fewer than one trial in a hundred: keeping Ravea is the player's change to the story.</p>
+<a class="full" href="docs/The_Falling_Star_GDD.pdf#page=5">Read the full chapter in the GDD (page 5)</a></article>
+<article class="summary" id="s6"><h3><span class="n">06</span>Areas and encounters</h3>
+<p>Six areas built from text maps, with what waits for which story flag. A bot fought each of the six fights 400 times; the workbook checks the stat points the test assumed against the shards the story pays, and finds one fight, the Rank Sentinel, tested with more than Ravea can have.</p>
+<a class="full" href="docs/The_Falling_Star_GDD.pdf#page=6">Read the full chapter in the GDD (page 6)</a></article>
+<article class="summary" id="s7"><h3><span class="n">07</span>Playtesting and making it</h3>
+<p>The first playtest cut the fights from nine to six, put a puzzle before the first fight, added way markers and gave every voice a face. Rules live in a pure C# core with 42 tests; the story is plain text a writer can edit without the engine.</p>
+<a class="full" href="docs/The_Falling_Star_GDD.pdf#page=7">Read the full chapter in the GDD (page 7)</a></article>
+</div>
+</div></section>
+
+<section class="block" id="screens"><div class="wrap">
+<div class="block-head"><div><div class="kicker" style="color:#e0a628">From the build</div><h2>Screenshots</h2></div>
+<p>Every image is captured from the game itself.</p></div>
+<div class="gallery wide"><img src="assets/tfs-title.png" alt="The title screen" loading="lazy"><img src="assets/tfs-portrait.png" alt="Wer&#x27;ihon on the spire, speaking" loading="lazy"><img src="assets/tfs-voice.png" alt="The Voice: Remembrance, three strings" loading="lazy"><img src="assets/tfs-fight.png" alt="A fight with nine-sided dice" loading="lazy"><img src="assets/tfs-plea.png" alt="Ravea&#x27;s trial: nine is called" loading="lazy"><img src="assets/tfs-chamber.png" alt="The Null Chamber" loading="lazy"><img src="assets/tfs-marker.png" alt="A way marker names the exit" loading="lazy"><img src="assets/tfs-crater.png" alt="The crater in the grove of the Singing Willows" loading="lazy"></div>
+</div></section>
+
+<section class="block" id="documents" style="--g:#e0a628"><div class="wrap">
+<div class="block-head"><div><div class="kicker" style="color:var(--g)">Design documents</div><h2>Read more</h2></div></div>
+<div class="docs"><a class="doc" href="docs/The_Falling_Star_OnePager.pdf"><span class="pdf">PDF</span><b>One-pager</b><span>The game on one page</span></a><a class="doc" href="docs/The_Falling_Star_GDD.pdf"><span class="pdf">PDF</span><b>Game design document</b><span>7 pages</span></a><a class="doc" href="docs/The_Falling_Star_Flowcharts.pdf"><span class="pdf">PDF</span><b>Flowcharts</b><span>The story, the trial and its endings, a fight, the Voice</span></a><a class="doc" href="docs/The_Falling_Star_Level_Design.pdf"><span class="pdf">PDF</span><b>Level and encounter workbook</b><span>Six areas, every encounter, a live model of the trial</span></a></div>
+<p class="note" style="margin-top:18px">AI use, as disclosed on the jam page: Claude (Anthropic) wrote the code, tooling, tests and drawn-in-code art under my direction and review, and drafted new dialogue lines, which I edited and approved. Every voice is generated with Ming-3.0-tts from written voice descriptions; no real person&#x27;s voice was copied. No AI image generator was used: characters and tiles are human-made LPC art. Music by Scott Buckley and Ronhul Maggot.</p>
+</div></section>
+
+<section class="block"><div class="wrap pager">
+<a href="arcana-match.html"><small>← Previous</small><b>Arcana Match</b></a>
+<a class="next" href="unstitched.html"><small>Next →</small><b>Unstitched</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Umut Eren Demirci · Game Designer · Ankara, Türkiye</span>
+<span><a href="mailto:umuterendemirci@gmail.com">umuterendemirci@gmail.com</a></span></div></footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+<button class="x" aria-label="Close">&times;</button><button class="prev" aria-label="Previous">&#8249;</button>
+<img alt=""><button class="next" aria-label="Next">&#8250;</button><p></p></div>
+<script src="site.js" defer></script>
+</body>
+</html>
