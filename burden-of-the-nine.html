@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burden of the Nine · Umut Eren Demirci</title>
+<meta name="description" content="Burden of the Nine: A solo 48-hour roguelite where you draw your dungeon room by room and every fall keeps everything, curses included. Design summary, documents and screenshots.">
+<meta name="theme-color" content="#0b0f18">
+<meta property="og:title" content="Burden of the Nine · Umut Eren Demirci">
+<meta property="og:description" content="Burden of the Nine: A solo 48-hour roguelite where you draw your dungeon room by room and every fall keeps everything, curses included. Design summary, documents and screenshots.">
+<link rel="alternate" hreflang="en" href="https://umuterendemirci.github.io/burden-of-the-nine.html"><link rel="alternate" hreflang="tr" href="https://umuterendemirci.github.io/tr/burden-of-the-nine.html">
+<meta property="og:image" content="assets/clips/burden.jpg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script data-goatcounter="https://umuterendemirci.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#1a2336" stroke="rgba(255,255,255,.14)"/>
+<g transform="translate(1.5 0)"><path d="M9 20v13a6 6 0 0 0 12 0V20" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27 20v24M27 20h9M27 32h7M27 44h9" fill="none" stroke="#ff7a33" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42 20v24h3a9 12 0 0 0 0-24z" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>Umut Eren Demirci</span></a>
+<nav><a href="index.html#about">About</a><a href="index.html#games">Games</a><a href="index.html#samples">Samples</a><a href="index.html#more">More work</a><a href="index.html#contact">Contact</a><a class="cv" href="docs/Umut_Eren_Demirci_CV_2026.pdf">CV</a><a class="lang" href="tr/burden-of-the-nine.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></nav>
+</div></header>
+<main>
+<section class="ghero wide" style="--g:#9a6ce0"><div class="wrap">
+<div><a class="crumb" href="index.html#games">← All games</a></div>
+<div class="screen-wide"><video muted loop playsinline autoplay preload="metadata" poster="assets/clips/burden-wide.jpg"><source src="assets/clips/burden-wide.mp4" type="video/mp4"></video></div>
+<div class="text">
+<div><div class="kicker">Roguelite dungeon crawler · Unity 6 · Windows · AyazJam 2026</div><h1>Burden of the Nine</h1><p class="tagline">He cannot die. He can only carry it.</p><a class="btn primary" href="https://ueren.itch.io/burden-of-the-nine">Download for Windows</a><a class="btn" href="docs/Burden_of_the_Nine_GDD.pdf">Read the GDD</a><a class="btn" href="docs/Burden_of_the_Nine_OnePager.pdf">One-pager</a></div>
+<div><p class="lead">A roguelite room-drafting dungeon crawler I made solo in 48 hours at AyazJam 2026 (theme “Unwanted Legacy”), set in the world of my novel. <b>Wer'ihon</b>, son of the Ancient Nine, inherits their war against the Voiding Dark and all nine of their Burdens. Every door draws a room from three cards; every fight is a die you stop yourself; every Mark you need to win is a gift and a curse on one card. He cannot die: each fall sends him back with everything he carried, one more scar, and a memory returned by <b>Ayh'azh</b>, the jam's seal mascot.</p><p class="role">Solo: the concept and every design decision, the world and story from my novel, the 33 rooms and nine Marks and their tuning, the English and Turkish text, voice casting, testing and the live demo. After the jam I ported the rules to Python and let bots play thousands of games; the documents below come from the saved scene and that simulation, and name the bug it found.</p></div>
+</div>
+<div class="stats"><div><b>33</b>room cards in 7 families, each a row of numbers</div><div><b>9</b>Marks: a gift and a burden on the same card</div><div><b>48 h</b>solo, from the theme to the upload</div></div>
+</div></section>
+
+<section class="block design" id="design" style="--g:#9a6ce0"><div class="wrap">
+<nav class="toc" aria-label="Design summary"><span class="kicker">Design summary</span><ol><li><a href="#s1">Overview: the theme as a rule</a></li><li><a href="#s2">The loop and the draft</a></li><li><a href="#s3">Dice and fights</a></li><li><a href="#s4">The Nine Marks</a></li><li><a href="#s5">The room catalogue</a></li><li><a href="#s6">Falls, memory and the endings</a></li><li><a href="#s7">Balance after the jam</a></li><li><a href="#s8">How it was made in 48 hours</a></li></ol></nav>
+<div>
+<div class="kicker" style="color:var(--g)">Game design document, summarised</div>
+<h2 style="margin:6px 0 10px">How it&#x27;s designed</h2>
+<p class="design-intro">Each part below condenses one chapter of the game design document. Every summary ends with a link to
+the full chapter in the PDF.</p>
+<article class="summary" id="s1"><h3><span class="n">01</span>Overview: the theme as a rule</h3>
+<p>The reveal video showed chosen ones who inherit a burden. Most entries would put that on a hero; I made it the rule of the genre. A roguelite lets you drop everything when you die; here nothing drops, and every part of the theme is something the jury sees on screen.</p><ul><li><b>A burden you can't put down:</b> he can't die, so a fall is never the end.</li><li><b>Inherited power with a price:</b> every Mark and relic is a gift and a curse, forever.</li><li><b>Losing yourself to carry it:</b> spend a memory to roll again, and the ending changes.</li></ul>
+<a class="full" href="docs/Burden_of_the_Nine_GDD.pdf#page=1">Read the full chapter in the GDD (page 1)</a></article>
+<article class="summary" id="s2"><h3><span class="n">02</span>The loop and the draft</h3>
+<p>Walk into a closed door and pick one of three cards; touch what is inside to resolve it. Rarity weights the draw 6:3:1, deep rooms wait past the middle column, and two safety nets (a Mark after six hands without one, and only Marks once the map runs short) keep every run finishable. All 33 rooms are data, tuned in the Inspector.</p>
+<a class="full" href="docs/Burden_of_the_Nine_GDD.pdf#page=2">Read the full chapter in the GDD (page 2)</a></article>
+<article class="summary" id="s3"><h3><span class="n">03</span>Dice and fights</h3>
+<p>Each foe rolls its own die, from the Swarm's d4 to the Heart's d20, spinning one face every 0.07 s until you stop it. The whole sum is on screen: die + sword − curses + help against strength + depth + growth. After a miss: Ayh'azh's +1, a memory for a new spin, or Fate's highest face.</p>
+<a class="full" href="docs/Burden_of_the_Nine_GDD.pdf#page=3">Read the full chapter in the GDD (page 3)</a></article>
+<article class="summary" id="s4"><h3><span class="n">04</span>The Nine Marks</h3>
+<p>Each lineage of the Ancient Nine burns its Mark onto him: a gift and a burden on one card. Five are needed to seal the Heart, and the burdens are rules, not numbers: fewer cards per door, memories that cost two, the Dark spreading faster. Each Mark is also a step on the Fool's journey through the Major Arcana.</p>
+<a class="full" href="docs/Burden_of_the_Nine_GDD.pdf#page=4">Read the full chapter in the GDD (page 4)</a></article>
+<article class="summary" id="s5"><h3><span class="n">05</span>The room catalogue</h3>
+<p>Seven families: shadows, Marks, cursed relics, respites, memories, trials and the Dark. Relics trade sword now for a curse forever, so a run that leans on them looks burdened; the Well of Forgetting takes a memory for a full heal, and the Mirror of What Was shows the one you gave away.</p>
+<a class="full" href="docs/Burden_of_the_Nine_GDD.pdf#page=5">Read the full chapter in the GDD (page 5)</a></article>
+<article class="summary" id="s6"><h3><span class="n">06</span>Falls, memory and the endings</h3>
+<p>A fall costs one scar and two rooms to the Dark, and returns a voiced memory from the novel. If the Dark cuts every road to the Heart, the run ends on The Moon; seal the Heart with every memory kept for The Sun, or with some given up for The World.</p>
+<a class="full" href="docs/Burden_of_the_Nine_GDD.pdf#page=6">Read the full chapter in the GDD (page 6)</a></article>
+<article class="summary" id="s7"><h3><span class="n">07</span>Balance after the jam</h3>
+<p>A Python port of the rules played thousands of games with three bots. It found a real bug (in the full game the Heart has one doorway, so a single spread can end the run; the short game's rule lifts careful wins from 89% to 99%), falls too rare for a good player, and a sword that outgrows the Heart.</p>
+<a class="full" href="docs/Burden_of_the_Nine_GDD.pdf#page=7">Read the full chapter in the GDD (page 7)</a></article>
+<article class="summary" id="s8"><h3><span class="n">08</span>How it was made in 48 hours</h3>
+<p>From greybox at 16:02 on Friday to the upload on Sunday: rooms as data, a stress-test bot that found a softlock, a short game with a presenter route for the 3-minute live demo, keyboard on physical keys, and every AI tool disclosed. Cut: a three-way gift choice per Mark and Turkish voice-over.</p>
+<a class="full" href="docs/Burden_of_the_Nine_GDD.pdf#page=8">Read the full chapter in the GDD (page 8)</a></article>
+</div>
+</div></section>
+
+<section class="block" id="screens"><div class="wrap">
+<div class="block-head"><div><div class="kicker" style="color:#9a6ce0">From the build</div><h2>Screenshots</h2></div>
+<p>Every image is captured from the game itself.</p></div>
+<div class="gallery wide"><img src="assets/botn-title.png" alt="The title screen: nine lights around Ayh&#x27;azh" loading="lazy"><img src="assets/botn-draft.png" alt="Draw a room: a shadow, a respite, a cursed relic" loading="lazy"><img src="assets/botn-roll-spin.png" alt="Stop the die" loading="lazy"><img src="assets/botn-sealhelp.png" alt="A miss: Ayh&#x27;azh +1 or accept" loading="lazy"><img src="assets/botn-markroom.png" alt="A Mark room: the Fire lineage waits" loading="lazy"><img src="assets/botn-markcard.png" alt="A Mark is burned: 0 · The Fool → I · The Magician" loading="lazy"><img src="assets/botn-fall.png" alt="XIII · Death: the Ancient Nine speak" loading="lazy"><img src="assets/botn-memory.png" alt="Ayh&#x27;azh returns a memory" loading="lazy"><img src="assets/botn-ending.png" alt="XIX · The Sun: the Heart is sealed" loading="lazy"></div>
+</div></section>
+
+<section class="block" id="documents" style="--g:#9a6ce0"><div class="wrap">
+<div class="block-head"><div><div class="kicker" style="color:var(--g)">Design documents</div><h2>Read more</h2></div></div>
+<div class="docs"><a class="doc" href="docs/Burden_of_the_Nine_OnePager.pdf"><span class="pdf">PDF</span><b>One-pager</b><span>The game on one page</span></a><a class="doc" href="docs/Burden_of_the_Nine_GDD.pdf"><span class="pdf">PDF</span><b>Game design document</b><span>8 pages</span></a><a class="doc" href="docs/Burden_of_the_Nine_Flowcharts.pdf"><span class="pdf">PDF</span><b>Flowcharts</b><span>A door, the draft, a roll, falling and the endings</span></a><a class="doc" href="docs/Burden_of_the_Nine_Room_Workbook.pdf"><span class="pdf">PDF</span><b>Room workbook</b><span>Draft shares, a live fight calculator, the simulation</span></a></div>
+<p class="note" style="margin-top:18px">AI use, as disclosed on the jam page: Claude Code (Anthropic) wrote the C# with me and explained each piece, adapted the narrative lines from my novel in English and Turkish, and drew the shadow creatures, Ayh&#x27;azh, Al&#x27;ea and the room effects in code. DeepSeek models (via Cline and DeepSeek Harness) were the backup for coding and build checks. Every line is spoken by Chatterbox Multilingual in voices designed with Ming-3.0-tts from written descriptions; no real voice was copied. Character and tile art is human-made LPC art; sound effects by Kenney.</p>
+</div></section>
+
+<section class="block"><div class="wrap pager">
+<a href="arcana-match.html"><small>← Previous</small><b>Arcana Match</b></a>
+<a class="next" href="the-falling-star.html"><small>Next →</small><b>The Falling Star</b></a>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Umut Eren Demirci · Game Designer · Ankara, Türkiye</span>
+<span><a href="mailto:umuterendemirci@gmail.com">umuterendemirci@gmail.com</a></span></div></footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+<button class="x" aria-label="Close">&times;</button><button class="prev" aria-label="Previous">&#8249;</button>
+<img alt=""><button class="next" aria-label="Next">&#8250;</button><p></p></div>
+<script src="site.js" defer></script>
+</body>
+</html>
