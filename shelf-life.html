@@ -44,7 +44,7 @@
 <p class="design-intro">Each part below condenses one chapter of the game design document. Every summary ends with a link to
 the full chapter in the PDF.</p>
 <article class="summary" id="s1"><h3><span class="n">01</span>The game at a glance</h3>
-<p>Look, lift, place, finish. Books go onto the same colour or an empty shelf; a full shelf of one colour turns gold. No timer and no fail: stars reward the fewest moves, a hint shows the solver's next move, and restart is free.</p><ul><li><b>Readable at a glance:</b> tall books look tall.</li><li><b>One new idea per chapter,</b> brought in on an easy level.</li><li><b>No decoration:</b> every mechanic must change the best line.</li></ul>
+<p>Look, lift, place, finish. Books go onto the same colour or an empty shelf; a full shelf of one colour turns gold. No timer and no fail: stars reward the fewest moves, a hint shows the solver's next move, and undo and restart are free.</p><ul><li><b>Readable at a glance:</b> tall books look tall.</li><li><b>One new idea per chapter,</b> brought in on an easy level.</li><li><b>No decoration:</b> every mechanic must change the best line.</li></ul>
 <a class="full" href="docs/ShelfLife_GDD.pdf#page=1">Read the full chapter in the GDD (page 1)</a></article>
 <article class="summary" id="s2"><h3><span class="n">02</span>Height, the cart and locked cases</h3>
 <p>Shelves are low or tall, and any run with a tall volume in it fits only on a tall shelf. The returns cart only gives and must end empty. A locked case holds books nobody can touch until a shelf of its tag's colour is finished; then the padlock pops off.</p>
@@ -56,10 +56,10 @@ the full chapter in the PDF.</p>
 <p>I write each level as a spec: shelves, colour sets with their tall volumes, a range for its par and its focus, the newest mechanic. A generator deals the books and keeps a deal only if nothing starts finished, the par is in range and switching the focus off changes the best line. Tests check every par.</p>
 <a class="full" href="docs/ShelfLife_GDD.pdf#page=4">Read the full chapter in the GDD (page 4)</a></article>
 <article class="summary" id="s5"><h3><span class="n">05</span>What the solver and the bots found</h3>
-<p>Heights per colour did nothing, and an empty reserved shelf was decoration; both were redesigned. Bots found the height rule's real job: careless play dead-ends, so the game now says so and points at restart. Shelf Life has not been playtested by people yet, and the document lists what only they can show.</p>
+<p>Heights per colour did nothing, and an empty reserved shelf was decoration; both were redesigned. Bots found the height rule's real job: careless play dead-ends, so the game now says so and offers undo. Shelf Life has not been playtested by people yet, and the document lists what only they can show.</p>
 <a class="full" href="docs/ShelfLife_GDD.pdf#page=5">Read the full chapter in the GDD (page 5)</a></article>
 <article class="summary" id="s6"><h3><span class="n">06</span>Feel, art and next steps</h3>
-<p>Lifted runs rise, books fly home in an arc, a finished shelf turns gold and its books hop, and a case opens with a pop. The interface is SunGraphica's Casual Mobile Game UI Kit. A monetisation plan (not built), the first KPIs to measure, and a roadmap close the document.</p>
+<p>Lifted runs rise, books fly home in an arc, a finished shelf turns gold and its books hop, and a case opens with a pop. The interface is SunGraphica's Casual Mobile Game UI Kit; the 0.4 art pass set the shelves in a reading room and gave every colour a spine symbol for colour-blind players. A monetisation plan (not built), what is measured through opt-in GameAnalytics events, and a roadmap close the document.</p>
 <a class="full" href="docs/ShelfLife_GDD.pdf#page=6">Read the full chapter in the GDD (page 6)</a></article>
 </div>
 </div></section>
